@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPDB Bina Jaya Palembang</title>
+<meta name="description" content="Pendaftaran peserta didik baru SMP, SMA, dan SMK Yayasan Pendidikan Bina Jaya Palembang. Daftar online atau datang ke Kertapati.">
+<meta property="og:title" content="PPDB Bina Jaya Palembang">
+<meta property="og:description" content="Pendaftaran peserta didik baru SMP, SMA, dan SMK Bina Jaya Palembang.">
+<meta name="theme-color" content="#0d2a4a">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
+<style>
+/* Konsep: tiga map pendaftaran (merah, biru, hijau) sebagai pintu masuk tiap jenjang */
+:root{
+  --ink:#0d2a4a; --muted:#4b6078; --paper:#fff; --mist:#eaf3fa; --line:#c9dae8;
+  --yellow:#ffdb2e; --smp:#c9252b; --sma:#1268b3; --smk:#12703f;
+  --display:"Gabarito","Trebuchet MS",sans-serif; --body:"Figtree","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+h1,h2,h3,p,ul,ol,fieldset{margin:0;padding:0}
+h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(1.9rem,4vw,2.9rem)}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--sma);outline-offset:3px}
+.wrap{width:min(1160px,100%);margin-inline:auto;padding-inline:20px}
+.band{padding-block:clamp(60px,8vw,104px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}
+
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font:700 1.2rem/1.1 var(--display)}
+.brand small{display:block;font:500 .82rem/1.3 var(--body);color:var(--muted)}
+.top nav{display:flex;gap:26px}
+.top nav a{text-decoration:none;font-weight:600;padding-block:10px}
+.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+
+.hero{background:var(--yellow);overflow:hidden}
+.hero-in{padding-top:clamp(44px,6vw,76px)}
+.hero-head{display:grid;grid-template-columns:1.5fr 1fr;gap:24px 56px;align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+h1{font-size:clamp(2.6rem,6.4vw,5rem);font-weight:800}
+.hero-head p{font-size:1.15rem;max-width:42ch}
+.folders{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.folder{--c:var(--smp);display:flex;flex-direction:column;color:#fff;text-decoration:none;transition:transform .25s}
+.folder.sma{--c:var(--sma)}
+.folder.smk{--c:var(--smk)}
+.tab{align-self:flex-start;background:var(--c);padding:10px 22px 4px;border-radius:12px 12px 0 0;font-weight:600}
+.sma .tab{margin-left:30%}
+.smk .tab{align-self:flex-end}
+.sheet{flex:1;display:flex;flex-direction:column;gap:12px;background:var(--c);padding:22px 24px 40px;border-radius:0 12px 0 0}
+.sma .sheet{border-radius:12px 12px 0 0}
+.smk .sheet{border-radius:12px 0 0 0}
+.sheet strong{font:800 clamp(3.4rem,7vw,5.6rem)/.9 var(--display);letter-spacing:-.03em}
+.sheet .go{margin-top:auto;padding-top:14px;border-top:1px solid #ffffff70;font-weight:700}
+@media(hover:hover) and (min-width:641px){
+  .folder{transform:translateY(10px);margin-bottom:-10px;padding-bottom:10px}
+  .folder:hover,.folder:focus-visible{transform:none}
+  .folder:hover .go{text-decoration:underline;text-underline-offset:4px}
+  .sheet{margin-bottom:-10px}
+}
+
+.two{display:grid;grid-template-columns:1fr 1.35fr;gap:36px 72px;align-items:start}
+.intro{display:grid;gap:16px}
+.intro p{color:var(--muted);max-width:48ch}
+.pick{border:0;display:flex;flex-wrap:wrap;gap:10px}
+.pick legend{font-weight:600;margin-bottom:10px}
+.pick label{position:relative;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0}
+.pick span{display:block;padding:10px 24px;border:2px solid var(--line);border-radius:8px;font-weight:700}
+.pick input:checked+span{background:var(--c);border-color:var(--c);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.list{list-style:none;border-top:2px solid var(--ink)}
+.list label{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.list input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--smk)}
+.list b{display:block}
+.list small{font-size:.95rem;color:var(--muted)}
+.list input:checked+span b{text-decoration:line-through;text-decoration-thickness:1px}
+#sisa{margin-top:16px;font-weight:600}
+.swatch{display:inline-block;width:1.1em;height:.8em;border-radius:2px 4px 2px 2px;background:var(--c);margin-right:6px}
+
+.steps-band{background:var(--mist)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:16px}
+.steps li::before{content:counter(s);font:800 2.2rem/1 var(--display);color:var(--sma)}
+.steps h3{font-size:1.3rem;margin:12px 0 8px}
+.steps p{color:var(--muted)}
+
+.ummi{background:var(--smp);color:#fff}
+.ummi .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:24px 64px;align-items:center;padding-block:clamp(44px,6vw,72px)}
+.ummi .btn{background:#fff;color:var(--smp);margin-top:20px}
+
+.people{border-top:2px solid var(--ink)}
+.person{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.person>b{font:800 1.5rem/1 var(--display);color:var(--c)}
+.person strong,.person small{display:block}
+.person small{font-size:1rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.person .btn{background:var(--c)}
+
+footer{background:var(--ink);color:#fff}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px 56px;padding-block:clamp(48px,6vw,76px) 36px}
+.foot h2{font-size:1.9rem;margin-bottom:14px}
+.foot h3{font-size:1.15rem;margin-bottom:10px;color:var(--yellow)}
+.foot a{display:inline-block;padding-block:3px;overflow-wrap:anywhere}
+.foot a.btn{display:inline-flex;background:var(--yellow);color:var(--ink);margin-top:20px;padding:10px 22px}
+.foot :focus-visible,.ummi :focus-visible{outline-color:#fff}
+.legal{border-top:1px solid #ffffff38;padding-block:20px;font-size:.95rem}
+
+@media(max-width:860px){
+  .top nav{display:none}
+  .hero-head,.two,.ummi .wrap,.foot{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .folders{grid-template-columns:1fr;gap:12px}
+  .sheet{padding:14px 20px 20px}
+  .sheet strong{font-size:3.2rem}
+  .brand small{display:none}
+}
+@media(max-width:460px){
+  .steps{grid-template-columns:1fr}
+  .person{grid-template-columns:54px 1fr}
+  .person .btn{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.folder{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#atas"><img src="assets/logo.png" width="54" height="47" alt=""><span>Bina Jaya<small>Yayasan Pendidikan, Palembang</small></span></a>
+  <nav aria-label="Menu utama"><a href="#syarat">Syarat</a><a href="#alur">Cara daftar</a><a href="#kontak">Panitia</a><a href="#lokasi">Lokasi</a></nav>
+  <a class="btn" href="#atas">Daftar</a>
+</div></header>
+
+<main>
+<section class="hero" id="atas"><div class="wrap hero-in">
+  <div class="hero-head">
+    <h1>Pilih sekolahmu di Bina Jaya</h1>
+    <p>Pendaftaran peserta didik baru SMP, SMA, dan SMK Bina Jaya Palembang. Buka map jenjangmu untuk mengisi formulir online.</p>
+  </div>
+  <!-- Ganti tautan forms.gle di bawah bila formulir tahun ajaran baru sudah dibuat -->
+  <div class="folders">
+    <a class="folder smp" href="https://forms.gle/HN6GMfGFpK1GJz1w7" target="_blank" rel="noopener"><span class="tab">Map merah</span><span class="sheet"><strong>SMP</strong><span>Dengan pembelajaran Al-Qur’an Metode Ummi.</span><span class="go">Isi formulir SMP</span></span></a>
+    <a class="folder sma" href="https://forms.gle/5dXiDqjd2b5kTS8k6" target="_blank" rel="noopener"><span class="tab">Map biru</span><span class="sheet"><strong>SMA</strong><span>Sekolah menengah atas untuk lulusan SMP.</span><span class="go">Isi formulir SMA</span></span></a>
+    <a class="folder smk" href="https://forms.gle/12kCHty5w43eG1u97" target="_blank" rel="noopener"><span class="tab">Map hijau</span><span class="sheet"><strong>SMK</strong><span>Sekolah menengah kejuruan untuk lulusan SMP.</span><span class="go">Isi formulir SMK</span></span></a>
+  </div>
+</div></section>
+
+<section class="band" id="syarat"><div class="wrap two">
+  <div class="intro">
+    <h2>Siapkan berkas sebelum datang</h2>
+    <p>Centang yang sudah ada. Warna map berbeda untuk setiap jenjang, jadi pilih dulu tujuanmu.</p>
+    <fieldset class="pick"><legend>Mendaftar ke</legend>
+      <label style="--c:var(--smp)"><input type="radio" name="j" value="smp" checked><span>SMP</span></label>
+      <label style="--c:var(--sma)"><input type="radio" name="j" value="sma"><span>SMA</span></label>
+      <label style="--c:var(--smk)"><input type="radio" name="j" value="smk"><span>SMK</span></label>
+    </fieldset>
+  </div>
+  <div>
+    <ul class="list">
+      <li><label><input type="checkbox"><span><b>Formulir pendaftaran</b><small>Sudah diisi lengkap</small></span></label></li>
+      <li><label><input type="checkbox"><span><b>Fotokopi Kartu Keluarga</b></span></label></li>
+      <li><label><input type="checkbox"><span><b>Fotokopi rapor semester 5</b><small>Atau surat keterangan kepala sekolah</small></span></label></li>
+      <li><label><input type="checkbox"><span><b>Pas foto terbaru</b><small>3×4 sebanyak 3 lembar dan 2×3 sebanyak 3 lembar</small></span></label></li>
+      <li><label><input type="checkbox"><span><b>Map kertas 2 lembar</b><small id="map" style="--c:var(--smp)"><i class="swatch"></i><span>Warna merah untuk SMP</span></small></span></label></li>
+      <li><label><input type="checkbox"><span><b>Meterai Rp10.000</b></span></label></li>
+      <li><label><input type="checkbox"><span><b>Didampingi orang tua</b><small>Wajib saat mendaftar</small></span></label></li>
+    </ul>
+    <p id="sisa" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<section class="band steps-band" id="alur"><div class="wrap">
+  <h2>Cara daftar online</h2>
+  <ol class="steps">
+    <li><h3>Pilih jenjang</h3><p>Buka formulir SMP, SMA, atau SMK sesuai minatmu.</p></li>
+    <li><h3>Isi data</h3><p>Kolom bertanda * wajib diisi.</p></li>
+    <li><h3>Periksa lagi</h3><p>Pastikan semua data benar dan sesuai.</p></li>
+    <li><h3>Kirim</h3><p>Klik tombol Kirim di bagian bawah formulir.</p></li>
+  </ol>
+</div></section>
+
+<section class="ummi"><div class="wrap">
+  <h2>Belajar Al-Qur’an dengan Metode Ummi di SMP Bina Jaya</h2>
+  <div><p>Siswa SMP mendapat pembelajaran Al-Qur’an dengan Metode Ummi sebagai program tambahan.</p>
+  <a class="btn" href="https://wa.me/6281373504666" target="_blank" rel="noopener">Tanya panitia SMP</a></div>
+</div></section>
+
+<section class="band" id="kontak"><div class="wrap two">
+  <div class="intro"><h2>Tanya langsung ke panitia</h2><p>Hubungi panitia sesuai jenjang untuk jadwal, biaya, atau bantuan mengisi formulir.</p></div>
+  <div class="people">
+    <div class="person" style="--c:var(--smp)"><b>SMP</b><div><strong>Drs. Ngadiyo</strong><small>0813-7350-4666</small></div><a class="btn" href="https://wa.me/6281373504666" target="_blank" rel="noopener" aria-label="WhatsApp panitia SMP">WhatsApp</a></div>
+    <div class="person" style="--c:var(--sma)"><b>SMA</b><div><strong>Eddy Jaya, S.Pd</strong><small>0812-7869-5153</small></div><a class="btn" href="https://wa.me/6281278695153" target="_blank" rel="noopener" aria-label="WhatsApp panitia SMA">WhatsApp</a></div>
+    <div class="person" style="--c:var(--smk)"><b>SMK</b><div><strong>Simon, S.Pd</strong><small>0813-7360-7767</small></div><a class="btn" href="https://wa.me/6281373607767" target="_blank" rel="noopener" aria-label="WhatsApp panitia SMK">WhatsApp</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer id="lokasi"><div class="wrap">
+  <div class="foot">
+    <div><h2>Datang ke sekolah</h2><p>Jl. Ki Merogan Lr. Ngabehi No. 733<br>Kertapati, Palembang</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=SMK+Bina+Jaya+Palembang+Ki+Merogan+Kertapati" target="_blank" rel="noopener">Buka di Google Maps</a></div>
+    <div><h3>Jam pendaftaran</h3><p>Senin sampai Sabtu<br>08.00–16.00 WIB</p></div>
+    <div><h3>Kontak yayasan</h3><a href="tel:+62711510369">0711-510369</a><br><a href="mailto:info@yayasanbinajaya.or.id">info@yayasanbinajaya.or.id</a><br><a href="https://www.instagram.com/ypbinajaya" target="_blank" rel="noopener">Instagram @ypbinajaya</a></div>
+  </div>
+  <p class="legal">Yayasan Pendidikan Bina Jaya Palembang</p>
+</div></footer>
+
+<script>
+const warna={smp:'merah',sma:'biru',smk:'hijau'},map=document.getElementById('map');
+const cek=[...document.querySelectorAll('.list input')],sisa=document.getElementById('sisa');
+function segarkan(){
+  const j=document.querySelector('[name=j]:checked').value;
+  map.style.setProperty('--c',`var(--${j})`);
+  map.lastElementChild.textContent=`Warna ${warna[j]} untuk ${j.toUpperCase()}`;
+  const n=cek.filter(c=>!c.checked).length;
+  sisa.textContent=n?`${n} dari ${cek.length} syarat belum siap`:'Semua syarat siap. Silakan datang ke sekolah.';
+}
+document.getElementById('syarat').addEventListener('change',segarkan);
+segarkan();
+</script>
+</body>
+</html>
